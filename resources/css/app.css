@@ -1,5 +1,11 @@
+
 @import 'tailwindcss';
 
+/* Archivos del proyecto que Tailwind debe analizar */
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Archivos internos de Laravel */
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
