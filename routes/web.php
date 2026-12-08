@@ -1,39 +1,43 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\EstudianteAuthController;
 use App\Http\Controllers\Auth\AdminAuthController;
 
-// Login de estudiantes
+// Acceso público: Estudiantes
 Route::get('/', function () {
+    if (session()->has('estudiante_id')) {
+        return redirect()->route('estudiante.dashboard');
+    }
+
     return view('auth.login-estudiante');
 })->name('login.estudiante');
 
 Route::post('/estudiante/login', [EstudianteAuthController::class, 'login'])
     ->name('estudiante.login');
-    Route::post('/estudiante/logout', [EstudianteAuthController::class, 'logout'])->name('estudiante.logout');
 
-// Dashboard estudiantil
-Route::get('/estudiante/dashboard', function () {
-    if (!session()->has('estudiante_id')) {
-        return redirect()->route('login.estudiante');
-    }
+// Rutas protegidas del Estudiante (Fase 3 - Saraymac)
+Route::middleware(['estudiante.auth'])->prefix('estudiante')->group(function () {
+    Route::get('/dashboard', function () {
+        return view('estudiante.dashboard');
+    })->name('estudiante.dashboard');
 
-    return view('estudiante.dashboard');
-})->name('estudiante.dashboard');
+    Route::post('/logout', [EstudianteAuthController::class, 'logout'])
+        ->name('estudiante.logout');
+});
 
-// Login de Dirección (público)
-Route::get('/admin/login', function () {
-    return view('auth.login-admin');
-})->name('admin.login');
+// Acceso público: Dirección / Administración
+Route::middleware(['guest'])->group(function () {
+    Route::get('/admin/login', function () {
+        return view('auth.login-admin');
+    })->name('admin.login');
 
-Route::post('/admin/login', [AdminAuthController::class, 'login'])
-    ->name('admin.login.submit');
+    Route::post('/admin/login', [AdminAuthController::class, 'login'])
+        ->name('admin.login.submit');
+});
 
-// Rutas protegidas del administrador
+// Rutas protegidas del Administrador (CRUDs - Diego)
 Route::middleware(['auth'])->prefix('admin')->group(function () {
-
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
@@ -41,4 +45,3 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::post('/logout', [AdminAuthController::class, 'logout'])
         ->name('admin.logout');
 });
-
