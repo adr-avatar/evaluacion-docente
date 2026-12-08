@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -39,6 +40,7 @@
                     <h2 id="welcome-title" class="text-3xl font-bold leading-tight text-slate-800" aria-live="polite">
                         ¡Bienvenido!
                     </h2>
+
                     <p id="welcome-description" class="mt-3 text-base leading-relaxed text-slate-500">
                         Selecciona tu tipo de acceso para ingresar al portal.
                     </p>
@@ -49,6 +51,7 @@
                     <label for="tipo_acceso" class="mb-2 block text-sm font-semibold text-slate-700">
                         Tipo de acceso
                     </label>
+
                     <div class="relative">
                         <select
                             id="tipo_acceso"
@@ -62,6 +65,7 @@
                             <option value="direccion">Dirección</option>
                             <option value="administracion">Administración</option>
                         </select>
+
                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
@@ -71,7 +75,7 @@
                 </div>
 
                 <!-- FORMULARIO -->
-                <form id="login-form" action="#" method="POST" class="space-y-5">
+                <form id="login-form" action="{{ route('estudiante.login') }}" method="POST" class="space-y-5">
                     @csrf
 
                     <!-- CAMPOS DE ESTUDIANTE -->
@@ -93,21 +97,37 @@
                             >
                         </div>
 
+                        <!-- CURP CON BOTÓN PARA MOSTRAR / OCULTAR -->
                         <div>
                             <label for="curp" class="mb-2 block text-sm font-semibold text-slate-700">
                                 CURP
                             </label>
 
-                            <input
-                                type="password"
-                                id="curp"
-                                name="curp"
-                                placeholder="Ingresa tu CURP"
-                                autocomplete="current-password"
-                                maxlength="18"
-                                disabled
-                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-slate-800 outline-none transition focus:border-red-600 focus:ring-4 focus:ring-red-100"
-                            >
+                            <div class="relative">
+                                <input
+                                    type="password"
+                                    id="curp"
+                                    name="curp"
+                                    placeholder="Ingresa tu CURP"
+                                    autocomplete="current-password"
+                                    maxlength="18"
+                                    disabled
+                                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 pr-12 text-slate-800 outline-none transition focus:border-red-600 focus:ring-4 focus:ring-red-100"
+                                >
+
+                                <button
+                                    type="button"
+                                    onclick="togglePassword('curp', this)"
+                                    class="absolute inset-y-0 right-0 flex items-center px-4 text-slate-500 hover:text-red-700"
+                                    aria-label="Mostrar CURP"
+                                    title="Mostrar u ocultar CURP"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
 
                     </div>
@@ -115,36 +135,53 @@
                     <!-- CAMPOS DE DIRECCIÓN Y ADMINISTRACIÓN -->
                     <div id="staff-fields" class="hidden space-y-5">
 
+                        <!-- CORREO ELECTRÓNICO -->
                         <div>
-                            <label for="usuario" class="mb-2 block text-sm font-semibold text-slate-700">
-                                Usuario
+                            <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">
+                                Correo electrónico
                             </label>
 
                             <input
-                                type="text"
-                                id="usuario"
-                                name="usuario"
-                                placeholder="Ingresa tu usuario"
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Ingresa tu correo electrónico"
                                 autocomplete="username"
                                 disabled
                                 class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-slate-800 outline-none transition focus:border-red-600 focus:ring-4 focus:ring-red-100"
                             >
                         </div>
 
+                        <!-- CONTRASEÑA CON BOTÓN PARA MOSTRAR / OCULTAR -->
                         <div>
                             <label for="password" class="mb-2 block text-sm font-semibold text-slate-700">
                                 Contraseña
                             </label>
 
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                placeholder="Ingresa tu contraseña"
-                                autocomplete="current-password"
-                                disabled
-                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-slate-800 outline-none transition focus:border-red-600 focus:ring-4 focus:ring-red-100"
-                            >
+                            <div class="relative">
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Ingresa tu contraseña"
+                                    autocomplete="current-password"
+                                    disabled
+                                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 pr-12 text-slate-800 outline-none transition focus:border-red-600 focus:ring-4 focus:ring-red-100"
+                                >
+
+                                <button
+                                    type="button"
+                                    onclick="togglePassword('password', this)"
+                                    class="absolute inset-y-0 right-0 flex items-center px-4 text-slate-500 hover:text-red-700"
+                                    aria-label="Mostrar contraseña"
+                                    title="Mostrar u ocultar contraseña"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
 
                     </div>
@@ -153,6 +190,7 @@
                         Primero selecciona tu tipo de acceso para mostrar los campos correspondientes.
                     </p>
 
+                    <!-- BOTÓN DE INGRESO -->
                     <button
                         id="submit-button"
                         type="submit"
@@ -225,10 +263,35 @@
 
     </main>
 
-    <!-- CAMBIO DINÁMICO DE PERFIL -->
+    <!-- FUNCIÓN PARA MOSTRAR / OCULTAR CONTRASEÑAS -->
     <script>
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+
+            if (!input) return;
+
+            const mostrar = input.type === 'password';
+
+            input.type = mostrar ? 'text' : 'password';
+
+            button.setAttribute(
+                'aria-label',
+                mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña'
+            );
+
+            button.innerHTML = mostrar
+                ? `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.2A11.4 11.4 0 0112 5c6.4 0 10 7 10 7a17.5 17.5 0 01-4.1 4.7M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1 0 1.9-.2 2.7-.4"/>
+                </svg>`
+                : `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>`;
+        }
+
         document.addEventListener('DOMContentLoaded', function () {
             const selector = document.getElementById('tipo_acceso');
+            const loginForm = document.getElementById('login-form');
             const welcomeTitle = document.getElementById('welcome-title');
             const welcomeDescription = document.getElementById('welcome-description');
             const studentFields = document.getElementById('student-fields');
@@ -285,10 +348,17 @@
 
                 welcomeTitle.textContent = profile.title;
                 welcomeDescription.textContent = profile.description;
+
+                loginForm.action = isStudent
+                    ? "{{ route('estudiante.login') }}"
+                    : "{{ route('admin.login.submit') }}";
+
                 studentFields.classList.toggle('hidden', !isStudent);
                 staffFields.classList.toggle('hidden', !isStaff);
+
                 enableInputs(studentInputs, isStudent);
                 enableInputs(staffInputs, isStaff);
+
                 selectionHint.classList.add('hidden');
 
                 submitButton.disabled = false;
