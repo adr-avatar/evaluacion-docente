@@ -28,7 +28,7 @@ Route::middleware(['estudiante.auth'])->prefix('estudiante')->group(function () 
 // Acceso público: Dirección / Administración
 Route::middleware(['guest'])->group(function () {
     Route::get('/admin/login', function () {
-        return view('auth.login-estudiante');
+        return view('auth.login-admin');
     })->name('admin.login');
 
     Route::post('/admin/login', [AdminAuthController::class, 'login'])
