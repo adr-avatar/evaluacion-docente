@@ -25,11 +25,10 @@ Route::middleware(['estudiante.auth'])->prefix('estudiante')->group(function () 
     Route::post('/logout', [EstudianteAuthController::class, 'logout'])
         ->name('estudiante.logout');
 });
-
 // Acceso público: Dirección / Administración
 Route::middleware(['guest'])->group(function () {
     Route::get('/admin/login', function () {
-        return view('auth.login-admin');
+        return view('auth.login-estudiante');
     })->name('admin.login');
 
     Route::post('/admin/login', [AdminAuthController::class, 'login'])
@@ -41,6 +40,13 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
+
+    // Interfaz de carga masiva CSV (Tarea 3.1 - Saraymac)
+    Route::get('/carga-csv', function () {
+        $periodos = \App\Models\Periodo::all();
+
+        return view('admin.carga-csv', compact('periodos'));
+    })->name('admin.carga-csv');
 
     Route::post('/logout', [AdminAuthController::class, 'logout'])
         ->name('admin.logout');

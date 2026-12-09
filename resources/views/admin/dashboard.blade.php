@@ -23,7 +23,12 @@
             <p class="mt-2 text-gray-600">
                 Has iniciado sesión correctamente en el panel administrativo.
             </p>
-
+<div class="mt-6">
+    <a href="{{ route('admin.carga-csv') }}"
+       class="inline-block rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800">
+        Carga masiva de estudiantes (CSV)
+    </a>
+</div>
             <form action="{{ route('admin.logout') }}" method="POST" class="mt-6">
                 @csrf
                 <button type="submit"
