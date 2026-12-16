@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\EstudianteAuthController;
 use App\Http\Controllers\Auth\AdminAuthController;
+use App\Http\Controllers\Admin\CargaCsvController;
 
 // Acceso público: Estudiantes
 Route::get('/', function () {
@@ -47,6 +48,10 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 
         return view('admin.carga-csv', compact('periodos'));
     })->name('admin.carga-csv');
+
+    // Procesamiento del archivo CSV (Tarea 3.2)
+    Route::post('/carga-csv', [CargaCsvController::class, 'procesar'])
+        ->name('admin.csv.procesar');
 
     Route::post('/logout', [AdminAuthController::class, 'logout'])
         ->name('admin.logout');
