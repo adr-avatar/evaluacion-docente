@@ -37,6 +37,9 @@ Route::middleware(['estudiante.auth'])->prefix('estudiante')->group(function () 
     Route::get('/cuestionario/{asignacion}', [EstudianteEvaluacionController::class, 'cuestionario'])
         ->name('estudiante.cuestionario');
 
+    Route::post('/cuestionario/{asignacion}', [EstudianteEvaluacionController::class, 'guardar'])
+        ->name('estudiante.cuestionario.guardar');
+
     Route::post('/logout', [EstudianteAuthController::class, 'logout'])
         ->name('estudiante.logout');
 });

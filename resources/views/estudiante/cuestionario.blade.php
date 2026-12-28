@@ -68,6 +68,20 @@
             </div>
         </div>
 
+        <form method="POST" action="{{ route('estudiante.cuestionario.guardar', $asignacion) }}">
+            @csrf
+
+            @if ($errors->any())
+                <div class="bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 mb-6" role="alert">
+                    <p class="font-semibold mb-2">Revisa las respuestas del cuestionario:</p>
+                    <ul class="list-disc list-inside text-sm">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
         @foreach ($preguntas as $seccion => $listaPreguntas)
 
             @php
@@ -168,8 +182,9 @@ $colores = [
 
                     <input
                         type="radio"
-                        name="pregunta_{{ $pregunta->id }}"
+                        name="respuestas[{{ $pregunta->id }}][puntuacion]"
                         value="{{ $valor }}"
+                        @checked((string) old("respuestas.{$pregunta->id}.puntuacion") === (string) $valor)
                         class="{{ $colores[$valor]['radio'] }}">
 
                     <span class="font-semibold text-lg">
@@ -190,9 +205,10 @@ $colores = [
                         @elseif ($pregunta->tipo === 'texto')
 
                             <textarea
+                                name="respuestas[{{ $pregunta->id }}][comentario]"
                                 rows="4"
                                 placeholder="Escribe tus comentarios o sugerencias..."
-                                class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+                                class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:outline-none">{{ old("respuestas.{$pregunta->id}.comentario") }}</textarea>
 
                         @endif
 
@@ -209,12 +225,12 @@ $colores = [
                 Revisa tus respuestas antes de finalizar.
             </p>
 
-            <button type="button"
-                    disabled
-                    class="bg-gray-400 text-white px-8 py-3 rounded-lg font-semibold cursor-not-allowed">
-                Envío pendiente de integración
+            <button type="submit"
+                    class="bg-blue-700 hover:bg-blue-800 text-white px-8 py-3 rounded-lg font-semibold transition">
+                Enviar evaluación
             </button>
         </div>
+        </form>
 
     </main>
 </body>
